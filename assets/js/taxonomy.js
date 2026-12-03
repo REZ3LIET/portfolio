@@ -1,19 +1,22 @@
 // Mind-map explorer for assets/data/metacognition-taxonomy.md (modelled on the
 // Causality-and-LLM survey site's taxonomy explorer).
-// The markdown is the single source of truth: "#" is the title, "##"/"###"/"####" are levels of
-// the tree, and bullets (indented 4 spaces per level) continue below the nearest heading.
-// "####" headings are always end points (leaf nodes). The lines under one are its details, shown
-// in its drawer, never map nodes: "Problem:" and "Source:" (dash optional; a source is
-// "Paper title<tab or space>URL"), and any other bullet becomes a note.
+// The markdown is the single source of truth:
+//   "# Title"            the taxonomy's name (root node)
+//   "##" / "###" / ...   headings are the map's nodes; a heading with no sub-headings is an end
+//                        point (leaf) and opens a drawer listing its papers
+//   "> text"             under a heading: that heading's description (drawer + tooltip)
+//   "* Paper title"      a paper filed under the heading above it (also "-" or "+")
+//       "- Task: ..."    indented lines under a paper: what it does; "- Source: URL" its link.
+//                        A bare URL counts as the source, any other line becomes a note.
+// The same paper may be filed under several headings; "All papers" lists it once.
 // Branch nodes open/close on click; end points open a details drawer. The open end point is kept
-// in the URL hash (#/reasoning/tasks/...), so a view can be shared.
+// in the URL hash (#/self-monitoring/process), so a view can be shared.
 (() => {
   const SOURCE = '../assets/data/metacognition-taxonomy.md';
   const NODE_WIDTH = 190;
   const ROOT_WIDTH = 208;
   const COLUMN_GAP = 242;
   const ROW_GAP = 76;
-  const LEAF_HEADING_LEVEL = 4; // "####"
   const AREA_HUES = [195, 262, 150, 28, 330, 50, 100];
 
   const $ = id => document.getElementById(id);
@@ -41,49 +44,57 @@
 
   const slugify = text => text.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'item';
 
+  const URL_RE = /^(.*?)\s*(https?:\/\/\S+)\s*$/;
+
   const parse = markdown => {
-    const top = { name: 'Taxonomy', children: [] };
+    const top = { name: 'Taxonomy', children: [], papers: [] };
     const stack = [top];
     let headingDepth = 0;
+    let paper = null; // the paper whose detail lines we are reading
     for (const raw of markdown.split(/\r?\n/)) {
       if (!raw.trim()) continue;
       const heading = /^(#{1,6})\s+(.*)$/.exec(raw);
       if (heading) {
+        paper = null;
         const level = heading[1].length;
-        if (level === 1) { top.name = heading[2].trim(); continue; }
+        if (level === 1) { top.name = cleanText(heading[2]); continue; }
         const depth = Math.min(level - 1, stack.length);
-        const node = { name: heading[2].trim(), children: [] };
+        const node = { name: cleanText(heading[2]), children: [], papers: [] };
         stack[depth - 1].children.push(node);
         stack.length = depth;
         stack[depth] = node;
         headingDepth = depth;
         continue;
       }
-      const bullet = /^(\s*)(?:[-*+]\s+)?(.*)$/.exec(raw);
-      const text = bullet[2].trim();
-      if (!text) continue;
-      const detail = /^(problem|source)\s*:\s*(.*)$/i.exec(text);
       const owner = stack[headingDepth];
-      const ownerIsLeaf = headingDepth >= LEAF_HEADING_LEVEL - 1;
-      if (!detail && ownerIsLeaf) {
-        (owner.notes ||= []).push(cleanText(text));
+      const quote = /^\s*>\s?(.*)$/.exec(raw);
+      if (quote) {
+        const text = cleanText(quote[1]);
+        if (text) owner.description = owner.description ? `${owner.description} ${text}` : text;
         continue;
       }
-      if (detail) {
-        if (detail[1].toLowerCase() === 'problem') {
-          owner.problem = owner.problem ? `${owner.problem} ${cleanText(detail[2])}` : cleanText(detail[2]);
+      const line = /^(\s*)(?:[-*+]\s+)?(.*)$/.exec(raw);
+      const indent = line[1].replace(/\t/g, '    ').length;
+      const text = line[2].trim();
+      if (!text) continue;
+      const label = /^(task|problem|source|link|url)\s*:\s*(.*)$/i.exec(text);
+      const bareUrl = URL_RE.exec(text);
+      if (paper && (indent > 0 || label)) {
+        if (label && /^(task|problem)$/i.test(label[1])) {
+          paper.task = paper.task ? `${paper.task} ${cleanText(label[2])}` : cleanText(label[2]);
+        } else if (label || (bareUrl && !bareUrl[1])) {
+          const value = label ? label[2] : text;
+          const link = URL_RE.exec(value);
+          if (link) { paper.url = link[2]; if (link[1] && !paper.title) paper.title = cleanText(link[1]); }
+          else (paper.notes ||= []).push(cleanText(value));
         } else {
-          const link = /^(.*?)\s+(https?:\/\/\S+)\s*$/.exec(detail[2]);
-          (owner.sources ||= []).push(link ? { title: cleanText(link[1]), url: link[2] } : { title: cleanText(detail[2]), url: '' });
+          (paper.notes ||= []).push(cleanText(text));
         }
         continue;
       }
-      const indent = bullet[1].replace(/\t/g, '    ').length;
-      const depth = Math.min(headingDepth + 1 + Math.floor(indent / 4), stack.length);
-      const node = { name: text, children: [] };
-      stack[depth - 1].children.push(node);
-      stack.length = depth;
-      stack[depth] = node;
+      // a new paper under the current heading
+      paper = { title: cleanText(text), task: '', url: '' };
+      owner.papers.push(paper);
     }
     return top;
   };
@@ -101,8 +112,11 @@
       index(child, node, parent ? branch : i);
     });
     node.leaves = node.children.length ? node.children.reduce((sum, c) => sum + c.leaves, 0) : 1;
-    node.papers = (node.sources?.length ?? 0) + node.children.reduce((sum, c) => sum + c.papers, 0);
-    node.searchText = [node.name, node.problem, ...(node.notes ?? []), ...(node.sources ?? []).map(src => src.title)].filter(Boolean).join(' ').toLowerCase();
+    node.papers.forEach(p => { p.key = p.url || p.title.toLowerCase(); });
+    node.paperKeys = new Set([...node.papers.map(p => p.key), ...node.children.flatMap(c => [...c.paperKeys])]);
+    node.paperCount = node.paperKeys.size;
+    node.searchText = [node.name, node.description, ...node.papers.flatMap(p => [p.title, p.task, ...(p.notes ?? [])])]
+      .filter(Boolean).join(' ').toLowerCase();
     byId.set(node.id, node);
   };
 
@@ -114,9 +128,23 @@
   const plural = (n, word, many = `${word}s`) => `${n} ${n === 1 ? word : many}`;
   const hueOf = node => AREA_HUES[Math.max(0, node.branch ?? 0) % AREA_HUES.length];
   const branchIds = () => [...byId.values()].filter(n => n.children.length).map(n => n.id);
-  const countLabel = node => (node.papers ? plural(node.papers, 'paper') : plural(node.leaves, 'topic'));
+  const countLabel = node => (node.paperCount ? plural(node.paperCount, 'paper') : plural(node.leaves, 'topic'));
   const hostOf = url => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; } };
-  const allPapers = () => [...byId.values()].filter(n => n.sources?.length).flatMap(n => n.sources.map(src => ({ ...src, node: n })));
+  // Every paper once, with every heading it is filed under (in map order).
+  const allPapers = () => {
+    const seen = new Map();
+    const visit = node => {
+      node.papers.forEach(p => {
+        if (!seen.has(p.key)) seen.set(p.key, { ...p, nodes: [] });
+        seen.get(p.key).nodes.push(node);
+      });
+      node.children.forEach(visit);
+    };
+    visit(root);
+    return [...seen.values()];
+  };
+  let paperIndex = new Map(); // key -> { ...paper, nodes }
+  const pathName = node => [...ancestors(node).slice(1), node].map(n => n.name).join(' › ');
   const nodeButton = id => nodesLayer.querySelector(`[data-id="${CSS.escape(id)}"]`);
 
   const h = (tag, attrs = {}, ...kids) => {
@@ -128,7 +156,7 @@
       else if (key.startsWith('on')) el.addEventListener(key.slice(2), value);
       else el.setAttribute(key, value === true ? '' : value);
     }
-    for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid);
+    for (const kid of kids.flat(Infinity)) if (kid != null && kid !== false) el.append(kid);
     return el;
   };
 
@@ -193,6 +221,7 @@
         type: 'button', class: classes.join(' '), 'data-id': node.id, role: 'treeitem',
         'aria-level': String(node.depth + 1), 'aria-expanded': hasKids ? String(state.expanded.has(node.id)) : null,
         style: `left:${entry.x}px;top:${entry.y}px;width:${entry.width}px;--hue:${hueOf(node)}`,
+        title: node.description || null,
         onclick: () => (hasKids ? toggle(node) : openTopic(node)),
       },
       h('span', {},
@@ -327,24 +356,22 @@
     const trail = ancestors(node).slice(1);
     $('breadcrumbs').replaceChildren(...trail.map(a => h('span', {}, a.name)));
     $('selected-title').textContent = node.name;
-    $('selected-meta').textContent = node.sources?.length ? `${countLabel(node)} · ${trail[0]?.name ?? root.name}` : `${trail[0]?.name ?? root.name}`;
+    $('selected-meta').textContent = `${countLabel(node)} · ${trail[0]?.name ?? root.name}`;
     $('copy-link').hidden = false;
     const siblings = node.parent.children.filter(s => s !== node);
     $('drawer-body').replaceChildren(...[
-      node.problem ? h('section', {},
-        h('p', { class: 'drawer-kicker' }, 'Problem'),
-        h('p', { class: 'problem-text' }, node.problem)) : null,
-      node.sources?.length ? h('section', {},
-        h('p', { class: 'drawer-kicker' }, node.sources.length === 1 ? 'Source' : 'Sources'),
-        h('div', { class: 'paper-list' }, node.sources.map(paperCard))) : null,
-      node.notes?.length ? h('section', {},
-        h('p', { class: 'drawer-kicker' }, 'Notes'),
-        h('ul', { class: 'note-list' }, node.notes.map(note => h('li', {}, note)))) : null,
+      node.description ? h('section', {},
+        h('p', { class: 'drawer-kicker' }, 'About'),
+        h('p', { class: 'problem-text' }, node.description)) : null,
+      node.papers.length ? h('section', {},
+        h('p', { class: 'drawer-kicker' }, plural(node.papers.length, 'Paper')),
+        h('div', { class: 'paper-list' }, node.papers.map((p, i, list) => paperCard(paperIndex.get(p.key), i, list, { here: node })))) : null,
       h('section', {},
         h('p', { class: 'drawer-kicker' }, 'Where it sits'),
         h('ol', { class: 'leaf-path' },
           [...trail, node].map((n, i, all) => h('li', { class: i === all.length - 1 ? 'here' : null },
-            i === all.length - 1 ? h('span', {}, n.name) : h('button', { type: 'button', onclick: () => goToNode(n) }, n.name))))),
+            i === all.length - 1 ? h('span', {}, n.name) : h('button', { type: 'button', onclick: () => goToNode(n) }, n.name),
+            n.description && i < all.length - 1 ? h('span', { class: 'path-note' }, n.description) : null)))),
       siblings.length ? h('section', {},
         h('p', { class: 'drawer-kicker' }, `Also under ${node.parent.name}`),
         h('ul', { class: 'sibling-list' }, siblings.map(s => h('li', {},
@@ -357,17 +384,23 @@
     $('selected-title').focus({ preventScroll: true });
   };
 
-  function paperCard(paper, i, list, { showPath = false } = {}) {
+  // A paper: title (linked), its task, the site it links to, and the other headings it is filed
+  // under (or, in "All papers", every heading it is filed under).
+  function paperCard(paper, i, list, { here = null } = {}) {
+    const elsewhere = paper.nodes.filter(n => n !== here);
     return h('article', { class: 'paper-card' },
       list.length > 1 ? h('span', { class: 'paper-number' }, String(i + 1).padStart(2, '0')) : null,
       h('div', {},
         h('h3', { class: 'paper-title' }, paper.url
           ? h('a', { href: paper.url, target: '_blank', rel: 'noopener noreferrer' }, paper.title)
           : paper.title),
+        paper.task ? h('p', { class: 'paper-task' }, paper.task) : null,
+        paper.notes?.length ? h('ul', { class: 'note-list' }, paper.notes.map(note => h('li', {}, note))) : null,
         h('p', { class: 'paper-meta' },
-          showPath ? h('button', { type: 'button', class: 'paper-topic', onclick: () => openTopic(paper.node) },
-            [...ancestors(paper.node).slice(1), paper.node].map(n => n.name).join(' › ')) : null,
-          !showPath && paper.url ? hostOf(paper.url) : null)));
+          paper.url ? h('span', {}, hostOf(paper.url)) : null,
+          elsewhere.length ? h('span', { class: 'paper-places' }, here ? 'Also in ' : 'In ',
+            elsewhere.map((n, k) => [k ? ' · ' : null,
+              h('button', { type: 'button', class: 'paper-topic', onclick: () => openTopic(n) }, here ? n.name : pathName(n))])) : null)));
   }
 
   const showAllPapers = ({ updateHash = true } = {}) => {
@@ -380,7 +413,7 @@
     $('selected-meta').textContent = `${plural(papers.length, 'paper')} indexed`;
     $('copy-link').hidden = false;
     $('drawer-body').replaceChildren(h('section', {},
-      h('div', { class: 'paper-list' }, papers.map((paper, i, list) => paperCard(paper, i, list, { showPath: true })))));
+      h('div', { class: 'paper-list' }, papers.map((paper, i, list) => paperCard(paper, i, list)))));
     if (updateHash) history.replaceState(null, '', '#all-papers');
     render();
     drawer.scrollTop = 0;
@@ -477,7 +510,8 @@
       index(root, null, -1);
       let branches = 0;
       byId.forEach(n => { if (n.depth > 0 && n.children.length) branches += 1; });
-      const papers = allPapers().length;
+      paperIndex = new Map(allPapers().map(p => [p.key, p]));
+      const papers = paperIndex.size;
       $('taxonomy-stats').textContent = `${plural(root.children.length, 'area')} · ${branches} branches · ${plural(root.leaves, 'topic')}${papers ? ` · ${plural(papers, 'paper')}` : ''}`;
       $('all-papers').hidden = papers === 0;
       state.expanded.add('');
