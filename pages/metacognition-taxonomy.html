@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Unlisted page: reachable only by its URL. Nothing on the site links here, and search engines are asked to skip it. -->
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="An interactive map of how metacognition shows up in LLM architecture, reasoning, trustworthiness, applications, and evaluation.">
+  <meta name="description" content="An interactive taxonomy of meta-tasks in LLMs: self-control, self-reflection, self-monitoring, and introspection.">
   <meta name="theme-color" content="#080b0d">
-  <title>Metacognition Taxonomy — Samar Kale</title>
+  <title>Meta-Tasks in LLMs — Samar Kale</title>
   <link rel="stylesheet" href="../assets/css/theme.css">
-  <link rel="stylesheet" href="../assets/css/taxonomy.css?v=6108a304">
+  <link rel="stylesheet" href="../assets/css/taxonomy.css?v=59f278a1">
   <script src="../assets/js/site.js" defer></script>
-  <script src="../assets/js/taxonomy.js?v=b83f35db" defer></script>
+  <script src="../assets/js/taxonomy.js?v=44a0c590" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -38,8 +38,8 @@
     <header class="page-hero page-shell taxonomy-hero">
       <a class="breadcrumb" href="../index.html">← Home</a>
       <p class="eyebrow">Taxonomy</p>
-      <h1>Metacognition <span class="accent">in LLMs.</span></h1>
-      <p class="lead">Where models monitor, judge, and steer their own thinking, organised by area. Open a branch to grow the map, then pick a topic to see the papers filed under it.</p>
+      <h1>Meta-Tasks <span class="accent">in LLMs.</span></h1>
+      <p class="lead">Where models monitor, judge, and steer their own thinking, organised by area. Open a branch to grow the map, click any box to read its description, and filter papers by tag.</p>
       <p class="taxonomy-stats" id="taxonomy-stats" aria-live="polite"></p>
     </header>
 
@@ -52,7 +52,7 @@
             <input id="topic-search" type="search" placeholder="Search taxonomy" autocomplete="off">
             <kbd>/</kbd>
           </label>
-          <p class="visible-topics"><span id="visible-topics">0</span> visible topics</p>
+          <p class="visible-topics"><span id="visible-topics">0</span> visible nodes</p>
           <div class="map-actions">
             <button id="all-papers" type="button">All papers</button>
             <button id="toggle-all" type="button">Expand all</button>
@@ -68,16 +68,26 @@
           </div>
         </div>
 
+        <div class="tag-bar" id="tag-bar" hidden>
+          <span class="tag-bar-label" id="tag-bar-label">Filter by tag</span>
+          <div class="tag-list" id="tag-list" role="group" aria-labelledby="tag-bar-label"></div>
+          <div class="tag-actions">
+            <button id="tag-mode" type="button" aria-pressed="false" title="Show papers with any selected tag, or only papers with all of them">Match any</button>
+            <button id="tag-clear" type="button" hidden>Clear</button>
+          </div>
+          <p class="tag-status" id="tag-status" aria-live="polite"></p>
+        </div>
+
         <div class="mindmap-shell">
           <div id="mindmap-viewport" class="mindmap-viewport" aria-label="Taxonomy mind map">
             <div id="mindmap-sizer" class="mindmap-sizer">
               <div id="mindmap-canvas" class="mindmap-canvas">
                 <svg id="mindmap-edges" class="mindmap-edges" aria-hidden="true"></svg>
-                <div id="mindmap-nodes" class="mindmap-nodes" role="tree" aria-label="Metacognition taxonomy"></div>
+                <div id="mindmap-nodes" class="mindmap-nodes" role="tree" aria-label="Meta-tasks in LLMs taxonomy"></div>
               </div>
             </div>
             <p id="topic-empty" class="map-empty" hidden>No matching topics.</p>
-            <p class="pan-hint"><span aria-hidden="true">↔</span> Drag to pan · Click a topic to open it</p>
+            <p class="pan-hint"><span aria-hidden="true">↔</span> Drag to pan · Click a box for details · +/× opens a branch</p>
           </div>
 
           <aside id="topic-drawer" class="topic-drawer" aria-live="polite" aria-labelledby="selected-title" hidden>
@@ -97,7 +107,7 @@
 
   <footer class="site-footer">
     <span>© <span data-current-year>2026</span> Samar Kale</span>
-    <span>Metacognition · LLM reasoning · Trustworthiness</span>
+    <span>Meta-cognition · Meta-reasoning · LLMs</span>
   </footer>
 </body>
 </html>
