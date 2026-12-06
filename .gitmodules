@@ -1,0 +1,3 @@
+[submodule "assets/vendor/graph-data-visualizer"]
+	path = assets/vendor/graph-data-visualizer
+	url = https://github.com/REZ3LIET/graph-data-visualizer.git

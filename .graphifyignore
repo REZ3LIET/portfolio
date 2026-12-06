@@ -1,0 +1,4 @@
+# Paths graphify skips when building the knowledge graph (same syntax as .gitignore).
+
+# Taxonomy renderer, a git submodule of the separate graph-data-visualizer project.
+assets/vendor/graph-data-visualizer/

@@ -3,6 +3,17 @@
 ## Template
 If you like it then you can grab the template from template branch.
 
+## Cloning
+The taxonomy page's mind map is rendered by [graph-data-visualizer](https://github.com/REZ3LIET/graph-data-visualizer), included as a git submodule at `assets/vendor/graph-data-visualizer`. Clone with submodules:
+
+```sh
+git clone --recurse-submodules git@github.com:REZ3LIET/portfolio.git
+# or, in an existing clone:
+git submodule update --init
+```
+
+To move to the renderer's latest version: `git submodule update --remote assets/vendor/graph-data-visualizer`, then set the `?v=` tags in `pages/metacognition-taxonomy.html` to the new commit so browsers reload it.
+
 ## Credits
 Theme icons in `assets/images/icons/` come from [SVG Repo](https://www.svgrepo.com):
 

@@ -9,9 +9,10 @@
   <meta name="theme-color" content="#080b0d">
   <title>Meta-Tasks in LLMs — Samar Kale</title>
   <link rel="stylesheet" href="../assets/css/theme.css">
-  <link rel="stylesheet" href="../assets/css/taxonomy.css?v=59f278a1">
+  <link rel="stylesheet" href="../assets/vendor/graph-data-visualizer/src/graph-data-visualizer.css?v=138f79a8">
+  <link rel="stylesheet" href="../assets/css/taxonomy.css?v=f92bb6db">
   <script src="../assets/js/site.js" defer></script>
-  <script src="../assets/js/taxonomy.js?v=44a0c590" defer></script>
+  <script src="../assets/vendor/graph-data-visualizer/src/graph-data-visualizer.js?v=138f79a8" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -44,64 +45,16 @@
     </header>
 
     <section class="page-shell taxonomy-app" aria-label="Taxonomy explorer">
-      <div class="explorer" id="explorer">
-        <div class="explorer-bar">
-          <label class="topic-search">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21 21-4.35-4.35m2.35-5.15a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z" /></svg>
-            <span class="visually-hidden">Search the taxonomy</span>
-            <input id="topic-search" type="search" placeholder="Search taxonomy" autocomplete="off">
-            <kbd>/</kbd>
-          </label>
-          <p class="visible-topics"><span id="visible-topics">0</span> visible nodes</p>
-          <div class="map-actions">
-            <button id="all-papers" type="button">All papers</button>
-            <button id="toggle-all" type="button">Expand all</button>
-            <span class="tool-divider" aria-hidden="true"></span>
-            <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
-            <button id="fit-map" type="button">Fit</button>
-            <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
-            <span class="tool-divider" aria-hidden="true"></span>
-            <button id="fullscreen" class="fullscreen-toggle" type="button" aria-pressed="false" title="Fullscreen (F)">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path class="fs-enter" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /><path class="fs-exit" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" /></svg>
-              <span class="fs-label">Fullscreen</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="tag-bar" id="tag-bar" hidden>
-          <span class="tag-bar-label" id="tag-bar-label">Filter by tag</span>
-          <div class="tag-list" id="tag-list" role="group" aria-labelledby="tag-bar-label"></div>
-          <div class="tag-actions">
-            <button id="tag-mode" type="button" aria-pressed="false" title="Show papers with any selected tag, or only papers with all of them">Match any</button>
-            <button id="tag-clear" type="button" hidden>Clear</button>
-          </div>
-          <p class="tag-status" id="tag-status" aria-live="polite"></p>
-        </div>
-
-        <div class="mindmap-shell">
-          <div id="mindmap-viewport" class="mindmap-viewport" aria-label="Taxonomy mind map">
-            <div id="mindmap-sizer" class="mindmap-sizer">
-              <div id="mindmap-canvas" class="mindmap-canvas">
-                <svg id="mindmap-edges" class="mindmap-edges" aria-hidden="true"></svg>
-                <div id="mindmap-nodes" class="mindmap-nodes" role="tree" aria-label="Meta-tasks in LLMs taxonomy"></div>
-              </div>
-            </div>
-            <p id="topic-empty" class="map-empty" hidden>No matching topics.</p>
-            <p class="pan-hint"><span aria-hidden="true">↔</span> Drag to pan · Click a box for details · +/× opens a branch</p>
-          </div>
-
-          <aside id="topic-drawer" class="topic-drawer" aria-live="polite" aria-labelledby="selected-title" hidden>
-            <button id="close-drawer" class="drawer-close" type="button" aria-label="Close details">×</button>
-            <div class="drawer-heading">
-              <nav id="breadcrumbs" class="drawer-crumbs" aria-label="Breadcrumb"></nav>
-              <h2 id="selected-title" tabindex="-1"></h2>
-              <p id="selected-meta"></p>
-              <button id="copy-link" class="copy-link" type="button">Copy section link</button>
-            </div>
-            <div id="drawer-body" class="drawer-body"></div>
-          </aside>
-        </div>
-      </div>
+      <!-- Mind map rendered by graph-data-visualizer, a git submodule at assets/vendor/graph-data-visualizer
+           (its ?v= tags above are the submodule's commit; update them after "git submodule update --remote").
+           Data is the portfolio's own: the headings markdown sets the tree and descriptions; the CSV has one
+           row per paper. -->
+      <div data-graph-data-visualizer
+           data-headings="../assets/data/metacognition-headings.md"
+           data-items="../assets/data/metacognition-papers.csv"
+           data-item-label="paper"
+           data-label="Meta-tasks in LLMs taxonomy"
+           data-stats="#taxonomy-stats"></div>
     </section>
   </main>
 
