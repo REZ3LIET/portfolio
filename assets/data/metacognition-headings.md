@@ -6,80 +6,147 @@
 # Meta-Tasks in LLMs Taxonomy
 > Meta-Cognition or Meta-Reasoning
 
+## Self-Monitoring
+> Assessing a capability or process
+### Self-Awareness
+> How confident or uncertain am I? | self-(evaluation, assessment)
+#### Confidence
+> Confidence-based frameworks
+##### Awareness-Capability
+###### Capability-Evaluation
+###### Evaluation-Lens
+##### Perceptual-Metacognition
+###### Capability-Evaluation
+##### Monitoring
+> Monitoring confidence
+###### Capability-Enhancement
+##### Performance-Reliability
+> How reliable is model
+#### Uncertainty
+> Uncertainty-based frameworks
+##### Monitoring
+> Monitoring uncertainty
+###### Representation Study
+#### Process Monitoring
+#### System Monitoring
+### Self-Knowledge
+> Do I have the required knowledge?
+#### Enhancement
+> Improving self-knowledge capability
 ## Self-Control
 > Planning or modifying a process or component
 ### Prospective Planning
 > Generate plan for given constraints to achieve a goal
+#### Budget Plan
+> Budget-based Constraint
+#### Hierarchical Plan
+> Generate abstract then low-level plan
 ### Structured Planning
 > Structure existing knowledge for a task
+
 ## Self-Reflection
 > Generating actionable feedback through monitoring | self-(improvement, correction, evolution, etc.)
-### System-Level
-> Works with model internals or agentic components
-#### Agentic Components
-> Components of agentic pipeline (tools, memory, etc)
-##### Failure Correction
-> Improve agentic execution with correction
-###### Agent
+### Correction
+> Monitor and implement correction on execution
+#### Agent
 > Single-Agent system
-###### Multi-Agent
+##### Reasoning Enhancement
+> Enhancing Reasoning for agent
+###### Reasoning Local Optima
+#### LLM
+> LLM system
+##### Capability Enhancement
+> Enhancing Correction for LLM
+###### CoT Correction
+### Improvement
+> Monitor and improve the system (LLM, agent, MAS)
+#### Agent
+> Single-Agent system
+##### Capability Enhancement
+> Enhancing Improvement for agent
+###### Module Improvement
+###### Human-Like Learning
+###### Self-Modification
+####### Adaptability
+#### LLM
+> LLM system
+##### Capability Study
+> Studying Improvement capability of LLM
+###### Post-Training
+###### Self-Bias
+###### Training Pipeline
+##### Capability Enhancement
+> Enhancing Improvement for LLM
+###### Continual Improvement
+###### Meta-Skill Training
+###### Open-Ended Task
+###### Sharpening
+###### Training Data Curation
+###### Training Efficiency
+##### Reasoning Enhancement
+> Enhancing Reasoning for LLM
+###### Autonomous Improvement
+###### Efficacy
+##### Reasoning Optimization
+> Optimizing Reasoning for LLM
+###### Time
+#### Multi-Agent
 > Multi-Agent system
-#### Model Architecture
-> Architectural parts of model (activations, neurons, etc)
-### Output-Level
-> Works on the model's reasoning or output
-#### Enhanced Reasoning
-> Improving reasoning of the model/system
-##### Step-Correction
-> Step-level improvement
-##### Accurate Reasoning
-> Improving accuracy
-##### Adaptive Reasoning
-> Improving adaptability
-##### Lateral Reasoning
-> Introducing Lateral Reasoning (like humans)
-#### Optimized Reasoning
-> Optimizing reasoning of model/system
-##### Cost
-> Inference-cost efficiency
-##### Strategy
-> Reasoning-steps efficiency
-##### Time
-> Execution-time efficiency
-## Self-Monitoring
-> Assessing a capability or process
-### Process
-> Monitoring one's CoT, system flow
-#### Improving Meta-Reasoning
-> System-level meta-reasoning improvement
-#### Error Localization
-> Finding errors in the process
-### Capability
-> Monitoring one's capability for task
-#### Self-Awareness
-> How confident or uncertain am I? | self-(evaluation, assessment)
-##### Confidence
-> Confidence-based frameworks
-###### Capability-Existence
-> Do models have self-awareness
-####### Vision
-> Vision-based tests
-####### Text
-> Text-based tests
-###### Monitoring
-> Monitoring confidence
-###### Performance-Reliability
-> How reliable is model
-###### Evaluation-Lens
-> Ways to evaluate model
-##### Uncertainty
-> Uncertainty-based frameworks
-###### Monitoring
-> Monitoring uncertainty
-#### Self-Knowledge
-> Do I have the required knowledge?
-##### Enhancement
-> Improving self-knowledge capability
+##### Capability Enhancement
+> Enhancing Improvement for MAS
+###### Efficacy
+#### SLM
+> SLM system
+##### Capability Study
+> Studying Improvement capability of SLM
+###### Self-Improvement Behavior
+### Reflection
+> Monitor and guide the system or execution
+#### Agent
+> Single-Agent system
+##### Reasoning Enhancement
+> Enhancing Reasoning for agent
+###### Adaptive Reasoning
+##### Capability Enhancement
+> Enhancing Reflection for agent
+###### Experiential Learning
+#### SLM
+> SLM system
+##### Capability Enhancement
+> Enhancing Reflection for SLM
+###### Reflection Data Generation
+####### Training Data
+#### LLM
+> LLM system
+##### Capability Enhancement
+> Enhancing Reflection for LLM
+###### Iterative Reflection
+###### Reflection Policy
+###### Reflective Generation
+##### Capability Study
+> Studying Reflection capability of LLM
+###### Activation Obfuscation
+###### Reflection Mechanism
+###### Reflective Tool-Use
+###### True Reflection
+##### Reasoning Enhancement
+> Enhancing Reasoning for LLM
+###### Adaptive Reasoning
+###### Error-Aware
+###### Lateral Reasoning
+###### Problem-Solving
+##### Reasoning Optimization
+> Optimizing Reasoning for LLM
+###### Cost
+###### Strategy
+#### VLM
+> VLM system
+##### Reasoning Enhancement
+> Enhancing Reasoning for VLM
+###### Slow-Thinking
 ## Introspection
 > Building one's representational model
 ### Belief Modelling
+> Modelling model's belief
+### Strategy Modelling
+> Modelling model's strategy for task 
