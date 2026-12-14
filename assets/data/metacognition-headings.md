@@ -6,147 +6,115 @@
 # Meta-Tasks in LLMs Taxonomy
 > Meta-Cognition or Meta-Reasoning
 
-## Self-Monitoring
-> Assessing a capability or process
-### Self-Awareness
-> How confident or uncertain am I? | self-(evaluation, assessment)
-#### Confidence
-> Confidence-based frameworks
-##### Awareness-Capability
-###### Capability-Evaluation
-###### Evaluation-Lens
-##### Perceptual-Metacognition
-###### Capability-Evaluation
-##### Monitoring
-> Monitoring confidence
-###### Capability-Enhancement
-##### Performance-Reliability
-> How reliable is model
-#### Uncertainty
-> Uncertainty-based frameworks
-##### Monitoring
-> Monitoring uncertainty
+## Object-Level
+> Cognitive Tasks (Memory, Reasoning, Perception, Attention, Learning, Comprehension)
+### Monitoring
+> Observing and reasoning about cognitive task
+#### Reasoning
+> Reasoning-based tasks (Planning, Decision-Making, Problem-Solving)
+##### Problem-Solving
+###### Error Analysis
+##### Planning
+###### MAS
+#### Perceptual
+##### Self-Assessment
+###### Capability Evaluation
+#### Knowledge
+> Knowledge-based tasks (Memory, Awareness, Assessment)
+##### Self-Awareness
+###### Capability Enhancement
+###### Confidence Reliability
 ###### Representation Study
-#### Process Monitoring
-#### System Monitoring
-### Self-Knowledge
-> Do I have the required knowledge?
-#### Enhancement
-> Improving self-knowledge capability
-## Self-Control
-> Planning or modifying a process or component
-### Prospective Planning
-> Generate plan for given constraints to achieve a goal
-#### Budget Plan
-> Budget-based Constraint
-#### Hierarchical Plan
-> Generate abstract then low-level plan
-### Structured Planning
-> Structure existing knowledge for a task
+###### Awareness Evaluation
+##### Self-Assessment
+###### Failure Prediction
+###### Reasoning Correctness
+##### External-Awareness
+###### Capability Enhancement
+### Control
+> Reasoning about new directions/actions for cognitive task
+#### Reasoning
+> Reasoning-based tasks (Planning, Decision-Making, Problem-Solving)
+##### Planning
+###### Prospective
+###### Strategy Optimization
+#### Knowledge
+> Knowledge-based tasks (Memory, Awareness, Assessment)
+##### External-Awareness
+###### Reasoning Capability
 
-## Self-Reflection
-> Generating actionable feedback through monitoring | self-(improvement, correction, evolution, etc.)
-### Correction
-> Monitor and implement correction on execution
-#### Agent
-> Single-Agent system
-##### Reasoning Enhancement
-> Enhancing Reasoning for agent
-###### Reasoning Local Optima
-#### LLM
-> LLM system
-##### Capability Enhancement
-> Enhancing Correction for LLM
-###### CoT Correction
-### Improvement
-> Monitor and improve the system (LLM, agent, MAS)
-#### Agent
-> Single-Agent system
-##### Capability Enhancement
-> Enhancing Improvement for agent
-###### Module Improvement
-###### Human-Like Learning
-###### Self-Modification
-####### Adaptability
-#### LLM
-> LLM system
-##### Capability Study
-> Studying Improvement capability of LLM
-###### Post-Training
-###### Self-Bias
-###### Training Pipeline
-##### Capability Enhancement
-> Enhancing Improvement for LLM
-###### Continual Improvement
-###### Meta-Skill Training
-###### Open-Ended Task
-###### Sharpening
-###### Training Data Curation
-###### Training Efficiency
-##### Reasoning Enhancement
-> Enhancing Reasoning for LLM
-###### Autonomous Improvement
-###### Efficacy
-##### Reasoning Optimization
-> Optimizing Reasoning for LLM
-###### Time
-#### Multi-Agent
-> Multi-Agent system
-##### Capability Enhancement
-> Enhancing Improvement for MAS
-###### Efficacy
-#### SLM
-> SLM system
-##### Capability Study
-> Studying Improvement capability of SLM
-###### Self-Improvement Behavior
+## Meta-Level
+> Meta-Cognitive Tasks (Knowledge, Reasoning, Experience)
 ### Reflection
-> Monitor and guide the system or execution
-#### Agent
-> Single-Agent system
-##### Reasoning Enhancement
-> Enhancing Reasoning for agent
-###### Adaptive Reasoning
-##### Capability Enhancement
-> Enhancing Reflection for agent
-###### Experiential Learning
-#### SLM
-> SLM system
-##### Capability Enhancement
-> Enhancing Reflection for SLM
-###### Reflection Data Generation
-####### Training Data
-#### LLM
-> LLM system
-##### Capability Enhancement
-> Enhancing Reflection for LLM
-###### Iterative Reflection
-###### Reflection Policy
-###### Reflective Generation
-##### Capability Study
-> Studying Reflection capability of LLM
-###### Activation Obfuscation
-###### Reflection Mechanism
-###### Reflective Tool-Use
-###### True Reflection
-##### Reasoning Enhancement
-> Enhancing Reasoning for LLM
-###### Adaptive Reasoning
-###### Error-Aware
-###### Lateral Reasoning
-###### Problem-Solving
-##### Reasoning Optimization
-> Optimizing Reasoning for LLM
-###### Cost
-###### Strategy
-#### VLM
-> VLM system
-##### Reasoning Enhancement
-> Enhancing Reasoning for VLM
-###### Slow-Thinking
-## Introspection
-> Building one's representational model
-### Belief Modelling
-> Modelling model's belief
-### Strategy Modelling
-> Modelling model's strategy for task 
+> Updating meta-level information based on object-level feedback
+#### Task-Level
+> Task of LLM/Agent/MAS
+##### Self-Improvement/Evolution
+> LLM/Agent/MAS improves itself for task
+###### Agent
+####### Complex Tasks
+###### LLM
+####### Autonomous Improvement
+####### Capability Study
+######## Reflective Tool-Use
+######## Self-Bias
+######## True Reflection
+####### Contemplation
+####### Efficacy
+####### Error-Aware
+####### Lateral Reasoning
+####### Open-Ended Task
+####### Training Data Curation
+###### SLM
+####### Training Data Curation
+##### External-Improvement/Evolution
+> External entity guides improvement for task
+###### Agent
+####### Adaptive Reasoning
+####### Capability Study
+######## Reflective Problem-Solving
+###### LLM
+####### Adaptive Reasoning
+#### Architecture-Level
+> Updating the architecture of LLM/Agent/MAS
+##### Self-Improvement/Evolution
+> LLM/Agent/MAS improves itself for task
+###### Agent
+####### Dynamic
+####### Efficient
+####### Experiential Knowledge
+####### Recursive
+####### Verbal Feedback
+###### LLM
+####### Activation Obfuscation
+####### Capability Study
+######## Effect of Post-Training
+######## Modular Analysis
+######## Reflection Mechanism
+####### Confident Generation
+####### Experiential Knowledge
+####### Meta-Skill Training
+####### Open-Ended Task
+####### Reflection Policy
+####### Sharpening
+###### LRM
+####### Efficient Reasoning
+###### MAS
+####### Multi-Agent Improvement
+###### SLM
+####### Capability Study
+######## Improvement Behavior
+###### VLM
+####### Slow-Thinking Enhancement
+##### External-Improvement/Evolution
+> External entity guides improvement for task
+###### Agent
+####### Dynamic
+###### LLM
+####### Dynamic
+### Introspection
+> LLM/Agent/MAS accessing, imagining or modelling its own internal states
+#### Reasoning
+> Reasoning modelling
+#### Knowledge
+> Knowledge modelling
