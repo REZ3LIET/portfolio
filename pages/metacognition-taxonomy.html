@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Unlisted page: reachable only by its URL. Nothing on the site links here, and search engines are asked to skip it. -->
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="An interactive taxonomy of meta-tasks in LLMs: self-control, self-reflection, self-monitoring, and introspection.">
+  <meta name="description" content="An interactive taxonomy of meta-tasks in LLMs: monitoring, control, and reflection, with what sets each approach apart.">
   <meta name="theme-color" content="#080b0d">
   <title>Meta-Tasks in LLMs — Samar Kale</title>
   <link rel="stylesheet" href="../assets/css/theme.css">
   <link rel="stylesheet" href="../assets/vendor/graph-data-visualizer/src/graph-data-visualizer.css?v=8d52339b">
-  <link rel="stylesheet" href="../assets/css/taxonomy.css?v=f92bb6db">
+  <link rel="stylesheet" href="../assets/css/taxonomy.css?v=20261215">
   <script src="../assets/js/site.js" defer></script>
   <script src="../assets/vendor/graph-data-visualizer/src/graph-data-visualizer.js?v=8d52339b" defer></script>
 </head>
@@ -40,21 +40,38 @@
       <a class="breadcrumb" href="../index.html">← Home</a>
       <p class="eyebrow">Taxonomy</p>
       <h1>Meta-Tasks <span class="accent">in LLMs.</span></h1>
-      <p class="lead">Where models monitor, judge, and steer their own thinking, organised by area. Open a branch to grow the map, click any box to read its description, and filter papers by tag.</p>
+      <p class="lead">Where models monitor, judge, and steer their own thinking, organised by area. Open a branch to grow the map, click any box to read what it means and how it compares with its neighbours, and filter papers by tag.</p>
       <p class="taxonomy-stats" id="taxonomy-stats" aria-live="polite"></p>
     </header>
 
     <section class="page-shell taxonomy-app" aria-label="Taxonomy explorer">
       <!-- Mind map rendered by graph-data-visualizer, a git submodule at assets/vendor/graph-data-visualizer
            (its ?v= tags above are the submodule's commit; update them after "git submodule update --remote").
-           Data is the portfolio's own: the headings markdown sets the tree and descriptions; the CSV has one
-           row per paper. -->
+           Data is the portfolio's own: the headings markdown sets the tree and meanings, the papers CSV has one
+           row per paper, and the compare CSV adds "What sets it apart / Strengths / Limits" to a box by its id. -->
       <div data-graph-data-visualizer
            data-headings="../assets/data/metacognition-headings.md"
            data-items="../assets/data/metacognition-papers.csv"
+           data-nodes="../assets/data/metacognition-compare.csv"
            data-item-label="paper"
            data-label="Meta-tasks in LLMs taxonomy"
            data-stats="#taxonomy-stats"></div>
+    </section>
+
+    <section class="page-shell taxonomy-app" aria-labelledby="other-title">
+      <header class="taxonomy-other">
+        <h2 id="other-title">Other meta-tasks</h2>
+        <p>Papers outside the self-only map: improvement guided from outside the model, introspection, external awareness, and perception.</p>
+        <p class="taxonomy-stats" id="other-stats" aria-live="polite"></p>
+      </header>
+      <div data-graph-data-visualizer
+           data-headings="../assets/data/metacognition-other-headings.md"
+           data-items="../assets/data/metacognition-other-papers.csv"
+           data-item-label="paper"
+           data-label="Other meta-tasks in LLMs taxonomy"
+           data-hash="true"
+           data-hash-prefix="other"
+           data-stats="#other-stats"></div>
     </section>
   </main>
 

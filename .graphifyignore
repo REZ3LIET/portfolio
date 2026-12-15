@@ -2,3 +2,6 @@
 
 # Taxonomy renderer, a git submodule of the separate graph-data-visualizer project.
 assets/vendor/graph-data-visualizer/
+
+# Local-only working files (gitignored).
+/tmp/

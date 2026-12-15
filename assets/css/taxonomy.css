@@ -19,6 +19,21 @@
   padding-bottom: clamp(4rem, 8vw, 6rem);
 }
 
+/* heading of the second map */
+.taxonomy-other {
+  margin-bottom: 1.5rem;
+}
+
+.taxonomy-other h2 {
+  margin: 0 0 0.6rem;
+}
+
+.taxonomy-other p:not(.taxonomy-stats) {
+  max-width: 46rem;
+  margin: 0;
+  color: var(--text-soft);
+}
+
 /* site theme -> graph-data-visualizer */
 .gx {
   --gx-bg: var(--bg);
