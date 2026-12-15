@@ -22,9 +22,9 @@
 #### Knowledge
 > Knowledge-based tasks (Memory, Awareness, Assessment)
 ##### Self-Awareness
-###### Capability Enhancement
-###### Confidence Reliability
-###### Representation Study
+###### Reliability
+####### Confidence
+####### Uncertainty
 ###### Awareness Evaluation
 ##### Self-Assessment
 ###### Failure Prediction
@@ -47,71 +47,82 @@
 > Meta-Cognitive Tasks (Knowledge, Reasoning, Experience)
 ### Reflection
 > Updating meta-level information based on object-level feedback
-#### Task-Level
+#### Self-Improvement/Evolution
+> LLM/Agent/MAS improves itself
+##### Task-Level
 > Task of LLM/Agent/MAS
-##### Self-Improvement/Evolution
-> LLM/Agent/MAS improves itself for task
 ###### Agent
 ####### Complex Tasks
+####### Tool-Use
 ###### LLM
-####### Autonomous Improvement
-####### Capability Study
-######## Reflective Tool-Use
-######## Self-Bias
+####### Data Generation
+######## Training Data Curation
+####### Reasoning
+> Reasoning-based tasks (Planning, Decision-Making, Problem-Solving)
+######## Lateral Thinking
 ######## True Reflection
-####### Contemplation
-####### Efficacy
-####### Error-Aware
-####### Lateral Reasoning
-####### Open-Ended Task
-####### Training Data Curation
-###### SLM
-####### Training Data Curation
-##### External-Improvement/Evolution
-> External entity guides improvement for task
-###### Agent
-####### Adaptive Reasoning
-####### Capability Study
-######## Reflective Problem-Solving
-###### LLM
-####### Adaptive Reasoning
-#### Architecture-Level
+####### Trustworthy
+######## Self-Bias
+##### Architecture-Level
 > Updating the architecture of LLM/Agent/MAS
-##### Self-Improvement/Evolution
-> LLM/Agent/MAS improves itself for task
 ###### Agent
-####### Dynamic
-####### Efficient
-####### Experiential Knowledge
-####### Recursive
-####### Verbal Feedback
+####### Memory
 ###### LLM
-####### Activation Obfuscation
-####### Capability Study
+####### Activation
+######## Obfuscation
+######## Recursive Improvement
+######## Steering-Based Reflection
+####### Token Generation
+######## Confident Generation
+####### Training Method
+######## Contemplation
+######## Meta-Skill Training
+######## Open-Ended Task
+######## Output Sharpening
+######## Reflection Policy
+######## Self-Consistency
+####### Training Pipeline
 ######## Effect of Post-Training
 ######## Modular Analysis
-######## Reflection Mechanism
-####### Confident Generation
-####### Experiential Knowledge
-####### Meta-Skill Training
-####### Open-Ended Task
-####### Reflection Policy
-####### Sharpening
 ###### LRM
-####### Efficient Reasoning
+####### Training Method
+######## Data and Reasoning Optimization
 ###### MAS
 ####### Multi-Agent Improvement
+####### Structured Reflection
+######## Error-Based
 ###### SLM
 ####### Capability Study
 ######## Improvement Behavior
+####### Training Data Curation
 ###### VLM
-####### Slow-Thinking Enhancement
-##### External-Improvement/Evolution
-> External entity guides improvement for task
+####### Training Method
+######## Slow-Thinking Enhancement
+#### External-Improvement/Evolution
+> External entity guides improvement
+##### Task-Level
+> Task of LLM/Agent/MAS
 ###### Agent
-####### Dynamic
+####### Reasoning
+> Reasoning-based tasks (Planning, Decision-Making, Problem-Solving)
+######## Adaptive Reasoning
+######## Reflective Problem-Solving
 ###### LLM
-####### Dynamic
+####### Reflection Performance
+######## Dynamic Reflection
+######## Iterative Reflection
+##### Architecture-Level
+> Updating the architecture of LLM/Agent/MAS
+###### LLM
+####### Data Generation
+######## Open-Ended Task
+####### Training Method
+######## Error-Aware
+######## Knowledge-Aware
+######## Self-Refining Efficacy
+###### MAS
+####### Reasoning Traces
+######## Experiential Knowledge
 ### Introspection
 > LLM/Agent/MAS accessing, imagining or modelling its own internal states
 #### Reasoning
