@@ -20,22 +20,64 @@
 > Predicting whether the model will fail from how it rates its own effort, ability and confidence
 ####### Evaluation
 > Papers that measure or explain it
+###### Self-Verification Training with RL
+> Training one model to solve problems and check its own answers, using reinforcement learning
+####### Method
+> Papers that propose a way to do it
+###### Backward Answer Verification
+> Checking an answer by putting it back into the problem and working backwards
+####### Method
+> Papers that propose a way to do it
+###### Correctness Signals from Internal States
+> Reading hidden states or expert routing to tell whether an answer is right
+####### Method
+> Papers that propose a way to do it
+####### Evaluation
+> Papers that measure or explain it
+###### Sycophantic Hallucination Detection
+> Spotting wrong maths answers caused by agreeing with the user
+####### Method
+> Papers that propose a way to do it
 #### Reasoning
-> Reasoning-based tasks (Planning, Decision-Making, Problem-Solving), judged on the steps rather than the answer
+> Reasoning-based tasks (Planning, Decision-Making, Problem-Solving), judged mainly on the steps rather than the answer
 ##### LLM
 > A single large language model, prompted or fine-tuned directly
 ###### First-Error Localization & Analysis
 > Finding the first wrong step in a worked solution and explaining the mistake
 ####### Evaluation
 > Papers that measure or explain it
-###### Step-Level Self-Evaluation Measures
-> Testing how well signals such as perplexity reveal that a reasoning step is wrong
+###### Step-Level Analysis
+> Judging the model's own reasoning one step at a time, by checking each step or reading signals such as perplexity
+####### Method
+> Papers that propose a way to do it
+####### Evaluation
+> Papers that measure or explain it
+###### Calibrated Reasoning Training
+> Training a model to reason well and to know when its reasoning can be trusted
+####### Method
+> Papers that propose a way to do it
+###### Reliability of Assessment Capability
+> Testing whether the ratings a model gives itself are stable and match what it can do
 ####### Evaluation
 > Papers that measure or explain it
 ##### MAS
 > Multi-agent system: several models or roles working together
 ###### Hierarchical Meta-Thinking with Multi-Agent RL
 > One agent plans and oversees while another carries out the reasoning, both trained together
+####### Method
+> Papers that propose a way to do it
+#### Knowledge
+> Knowledge-based tasks (Memory, Awareness, Assessment), and judging how far the model's own abilities can be trusted
+##### LLM
+> A single large language model, prompted or fine-tuned directly
+###### Token-Level Reasoning Uncertainty
+> Measuring how unsure the model is at each token, then combining this into one score for the answer
+####### Method
+> Papers that propose a way to do it
+##### SLM
+> Small language model
+###### Self-Evaluation Distillation
+> Teaching a small model to evaluate itself by learning from a large one
 ####### Method
 > Papers that propose a way to do it
 ### Awareness
@@ -64,6 +106,14 @@
 > Whether a model can tell if it would answer a question correctly, and act on that
 ####### Evaluation
 > Papers that measure or explain it
+####### Method
+> Papers that propose a way to do it
+##### Agent
+> A model that acts in an environment or uses tools
+###### Tool-Need Awareness
+> Knowing when its own knowledge is enough and when a tool is needed
+####### Method
+> Papers that propose a way to do it
 
 ## Control
 > Reasoning about new directions/actions for cognitive task
@@ -93,6 +143,34 @@
 > A single large language model, prompted or fine-tuned directly
 ###### Bandit-Guided Strategy Switching
 > Choosing at each stage whether to continue, backtrack, switch approach or restart
+####### Method
+> Papers that propose a way to do it
+###### Self-Evaluation-Guided Search
+> Exploring several reasoning paths and using self-evaluation to choose which to follow
+####### Method
+> Papers that propose a way to do it
+##### LRM
+> Large reasoning model: an LLM trained to produce long reasoning
+###### Early Exit from Overthinking
+> Stopping the reasoning once the model is sure enough of its answer
+####### Method
+> Papers that propose a way to do it
+###### Fast vs Slow Thinking Selection
+> Choosing between a quick answer and full reasoning from how hard the task looks
+####### Method
+> Papers that propose a way to do it
+###### Difficulty-Based Effort Allocation
+> Setting how long to reason from how hard the model judges the problem to be
+####### Method
+> Papers that propose a way to do it
+### Training
+> Teaching the model beforehand to control how it solves a task
+#### Reasoning
+> Reasoning-based tasks (Planning, Decision-Making, Problem-Solving), where the control is learned in training
+##### LRM
+> Large reasoning model: an LLM trained to produce long reasoning
+###### Learned Early Exit
+> Training a model so it stops reasoning sooner without being told to at answer time
 ####### Method
 > Papers that propose a way to do it
 
