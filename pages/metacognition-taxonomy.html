@@ -9,10 +9,10 @@
   <meta name="theme-color" content="#080b0d">
   <title>Meta-Tasks in LLMs — Samar Kale</title>
   <link rel="stylesheet" href="../assets/css/theme.css">
-  <link rel="stylesheet" href="../assets/vendor/graph-data-visualizer/src/graph-data-visualizer.css?v=8d52339b">
+  <link rel="stylesheet" href="../assets/vendor/graph-data-visualizer/src/graph-data-visualizer.css?v=da4c45c4">
   <link rel="stylesheet" href="../assets/css/taxonomy.css?v=20261215">
   <script src="../assets/js/site.js" defer></script>
-  <script src="../assets/vendor/graph-data-visualizer/src/graph-data-visualizer.js?v=8d52339b" defer></script>
+  <script src="../assets/vendor/graph-data-visualizer/src/graph-data-visualizer.js?v=da4c45c4" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -40,11 +40,30 @@
       <a class="breadcrumb" href="../index.html">← Home</a>
       <p class="eyebrow">Taxonomy</p>
       <h1>Meta-Tasks <span class="accent">in LLMs.</span></h1>
-      <p class="lead">Where models monitor, judge, and steer their own thinking, organised by area. Open a branch to grow the map, click any box to read what it means and how it compares with its neighbours, and filter papers by tag.</p>
-      <p class="taxonomy-stats" id="taxonomy-stats" aria-live="polite"></p>
+      <p class="lead">Where models monitor, control, and reflect on their own thinking. The first map sorts papers by type of meta-task, the second by area. Open a branch to grow the map, click any box to read what it means and how it compares with its neighbours, and filter papers by tag.</p>
     </header>
 
-    <section class="page-shell taxonomy-app" aria-label="Taxonomy explorer">
+    <section class="page-shell taxonomy-app" aria-labelledby="types-title">
+      <header class="taxonomy-other">
+        <h2 id="types-title">By type of meta-task</h2>
+        <p>Each paper sits under the parts it uses. Monitoring: the model judges its own thinking. Control: that judgement changes what it does on the current task. Reflection: it updates and keeps what it knows about its own thinking, or how it thinks.</p>
+        <p class="taxonomy-stats" id="types-stats" aria-live="polite"></p>
+      </header>
+      <div data-graph-data-visualizer
+           data-headings="../assets/data/metacognition-types-headings.md"
+           data-items="../assets/data/metacognition-types-papers.csv"
+           data-nodes="../assets/data/metacognition-types-compare.csv"
+           data-item-label="paper"
+           data-label="Types of meta-tasks in LLMs"
+           data-stats="#types-stats"></div>
+    </section>
+
+    <section class="page-shell taxonomy-app" aria-labelledby="area-title">
+      <header class="taxonomy-other">
+        <h2 id="area-title">By area</h2>
+        <p>The same field organised by area: monitoring, control, and reflection.</p>
+        <p class="taxonomy-stats" id="taxonomy-stats" aria-live="polite"></p>
+      </header>
       <!-- Mind map rendered by graph-data-visualizer, a git submodule at assets/vendor/graph-data-visualizer
            (its ?v= tags above are the submodule's commit; update them after "git submodule update --remote").
            Data is the portfolio's own: the headings markdown sets the tree and meanings, the papers CSV has one
@@ -69,8 +88,6 @@
            data-items="../assets/data/metacognition-other-papers.csv"
            data-item-label="paper"
            data-label="Other meta-tasks in LLMs taxonomy"
-           data-hash="true"
-           data-hash-prefix="other"
            data-stats="#other-stats"></div>
     </section>
   </main>

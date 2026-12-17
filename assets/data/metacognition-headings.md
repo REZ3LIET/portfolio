@@ -21,59 +21,55 @@
 ####### Evaluation
 > Papers that measure or explain it
 ###### Self-Verification Training with RL
-> Training one model to solve problems and check its own answers, using reinforcement learning
-####### Method
-> Papers that propose a way to do it
-###### Backward Answer Verification
-> Checking an answer by putting it back into the problem and working backwards
+> Training one model to solve problems and check whether its own final answers are right, using reinforcement learning
 ####### Method
 > Papers that propose a way to do it
 ###### Correctness Signals from Internal States
-> Reading hidden states or expert routing to tell whether an answer is right
+> Reading how confidently the model picks its internal experts to tell whether an answer is right
 ####### Method
 > Papers that propose a way to do it
-####### Evaluation
-> Papers that measure or explain it
-###### Sycophantic Hallucination Detection
-> Spotting wrong maths answers caused by agreeing with the user
-####### Method
-> Papers that propose a way to do it
-#### Reasoning
-> Reasoning-based tasks (Planning, Decision-Making, Problem-Solving), judged mainly on the steps rather than the answer
-##### LLM
+#### Reasoning Trace
+> Reasoning-based tasks (Planning, Decision-Making, Problem-Solving), split by when the model judges its reasoning: during or after
+##### During Reasoning
+> Judging its steps while the reasoning is being written
+###### LLM
 > A single large language model, prompted or fine-tuned directly
-###### First-Error Localization & Analysis
+####### Step-Level Analysis
+> Judging each step as the reasoning unfolds, from stated confidence or signals such as perplexity
+######## Evaluation
+> Papers that measure or explain it
+##### Post-Reasoning
+> Judging the reasoning once it is complete
+###### LLM
+> A single large language model, prompted or fine-tuned directly
+####### First-Error Localization & Analysis
 > Finding the first wrong step in a worked solution and explaining the mistake
-####### Evaluation
+######## Evaluation
 > Papers that measure or explain it
-###### Step-Level Analysis
-> Judging the model's own reasoning one step at a time, by checking each step or reading signals such as perplexity
-####### Method
+####### Self-Verification Training with RL
+> Training one model to reason and to judge its own reasoning, using reinforcement learning
+######## Method
 > Papers that propose a way to do it
-####### Evaluation
+####### Correctness Signals from Internal States
+> Reading how the model's hidden states change as it reasons to tell whether the result is right
+######## Method
+> Papers that propose a way to do it
+######## Evaluation
 > Papers that measure or explain it
-###### Calibrated Reasoning Training
+####### Sycophantic Hallucination Detection
+> Spotting wrong maths reasoning caused by agreeing with the user
+######## Method
+> Papers that propose a way to do it
+####### Calibrated Reasoning Training
 > Training a model to reason well and to know when its reasoning can be trusted
-####### Method
+######## Method
 > Papers that propose a way to do it
-###### Reliability of Assessment Capability
-> Testing whether the ratings a model gives itself are stable and match what it can do
-####### Evaluation
+####### Reliability of Assessment Capability
+> Testing whether the confidence a model gives its own reasoning can be trusted
+######## Evaluation
 > Papers that measure or explain it
-##### MAS
-> Multi-agent system: several models or roles working together
-###### Hierarchical Meta-Thinking with Multi-Agent RL
-> One agent plans and oversees while another carries out the reasoning, both trained together
-####### Method
-> Papers that propose a way to do it
 #### Knowledge
 > Knowledge-based tasks (Memory, Awareness, Assessment), and judging how far the model's own abilities can be trusted
-##### LLM
-> A single large language model, prompted or fine-tuned directly
-###### Token-Level Reasoning Uncertainty
-> Measuring how unsure the model is at each token, then combining this into one score for the answer
-####### Method
-> Papers that propose a way to do it
 ##### SLM
 > Small language model
 ###### Self-Evaluation Distillation
@@ -90,6 +86,10 @@
 > Directions inside the model's activations that track how uncertain an answer is
 ####### Evaluation
 > Papers that measure or explain it
+###### Predicted vs Actual Success
+> Comparing the chance of success a model gives itself with how often it succeeds
+####### Evaluation
+> Papers that measure or explain it
 #### Reasoning
 > Reasoning-based tasks (Planning, Decision-Making, Problem-Solving), and how sure the model is of its answers to them
 ##### LLM
@@ -98,22 +98,18 @@
 > Whether stated confidence rises and falls with accuracy, compared with people
 ####### Evaluation
 > Papers that measure or explain it
+###### Progressive Confidence Training
+> Training a model to build up its confidence as it reasons instead of settling on an answer early
+####### Method
+> Papers that propose a way to do it
 #### Knowledge
 > Knowledge-based tasks (Memory, Awareness, Assessment), and knowing what one can answer
 ##### LLM
 > A single large language model, prompted or fine-tuned directly
 ###### Confidence in Own Ability to Answer
-> Whether a model can tell if it would answer a question correctly, and act on that
+> Whether a model can tell what it is able to do
 ####### Evaluation
 > Papers that measure or explain it
-####### Method
-> Papers that propose a way to do it
-##### Agent
-> A model that acts in an environment or uses tools
-###### Tool-Need Awareness
-> Knowing when its own knowledge is enough and when a tool is needed
-####### Method
-> Papers that propose a way to do it
 
 ## Control
 > Reasoning about new directions/actions for cognitive task
@@ -135,6 +131,18 @@
 > Writing an abstract plan before solving, so what is learned carries over to similar problems
 ####### Method
 > Papers that propose a way to do it
+###### Confidence-Based Answering & Routing
+> Judging whether it can answer, then answering, passing the question on or getting help
+####### Evaluation
+> Papers that measure or explain it
+####### Method
+> Papers that propose a way to do it
+##### Agent
+> A model that acts in an environment or uses tools
+###### Tool-Need Awareness
+> Knowing when its own knowledge is enough and when a tool is needed
+####### Method
+> Papers that propose a way to do it
 ### Inference-Time
 > Changing course while the task is being solved
 #### Reasoning
@@ -147,6 +155,22 @@
 > Papers that propose a way to do it
 ###### Self-Evaluation-Guided Search
 > Exploring several reasoning paths and using self-evaluation to choose which to follow
+####### Method
+> Papers that propose a way to do it
+###### Answer Selection by Self-Checking
+> Checking several candidate answers and using the results to choose or weight them
+####### Method
+> Papers that propose a way to do it
+###### Entropy-Triggered Token Correction
+> Pausing at uncertain tokens to correct them before they are written
+####### Method
+> Papers that propose a way to do it
+###### Self-Monitored Rollback
+> Watching the text as it is written, going back to where it went wrong and writing it again
+####### Method
+> Papers that propose a way to do it
+###### Metacognitive Prompting for Lateral Thinking
+> Prompting the model to plan, monitor and reflect so it solves creative puzzles
 ####### Method
 > Papers that propose a way to do it
 ##### LRM
@@ -163,6 +187,50 @@
 > Setting how long to reason from how hard the model judges the problem to be
 ####### Method
 > Papers that propose a way to do it
+##### MAS
+> Multi-agent system: several models or roles working together
+###### Hierarchical Meta-Thinking with Multi-Agent RL
+> One agent plans and oversees while another carries out the reasoning, both trained together
+####### Method
+> Papers that propose a way to do it
+#### Activation
+> Reading or steering the model's internal activations while it solves
+##### LLM
+> A single large language model, prompted or fine-tuned directly
+###### Reporting & Controlling Own Activations
+> Testing whether a model can describe and change its own activation patterns
+####### Evaluation
+> Papers that measure or explain it
+###### Reflection-Frequency Steering
+> Turning reflection up or down by pushing activations along a "reflection" direction
+####### Evaluation
+> Papers that measure or explain it
+### Post-Answer Revision
+> Judging a finished answer and revising it, without keeping a lesson for later tasks
+#### Reasoning
+> Reasoning-based tasks (Planning, Decision-Making, Problem-Solving), revised after a first answer
+##### LLM
+> A single large language model, prompted or fine-tuned directly
+###### Reflection without External Feedback
+> Testing whether self-reflection helps when nothing outside tells the model it was wrong
+####### Evaluation
+> Papers that measure or explain it
+###### Overconfidence & Calibration
+> Measuring and reducing the overconfidence that builds up as a model revises its own answers
+####### Method
+> Papers that propose a way to do it
+##### SLM
+> Small language model
+###### Hint-Based Self-Correction Test
+> Giving a small model its own hint about a wrong answer and letting it try again
+####### Evaluation
+> Papers that measure or explain it
+##### Agent
+> A model that acts in an environment or uses tools
+###### Tool-Use Error Detection & Repair
+> Testing whether a model finds and fixes its own mistakes when calling tools
+####### Evaluation
+> Papers that measure or explain it
 ### Training
 > Teaching the model beforehand to control how it solves a task
 #### Reasoning
@@ -186,34 +254,12 @@
 > The agent rewrites the code of its own modules to raise its success rate
 ####### Method
 > Papers that propose a way to do it
-###### Tool-Use Error Detection & Repair
-> Testing whether a model finds and fixes its own mistakes when calling tools
-####### Evaluation
-> Papers that measure or explain it
 ##### LLM
 > A single large language model, prompted or fine-tuned directly
-###### Data Generation
-> Producing and selecting the model's own training data
-####### Distribution-Shift Data Filtering
-> Dropping self-generated samples that are correct but stray too far from the real data
-######## Method
-> Papers that propose a way to do it
-###### Reasoning
-> Reasoning-based tasks (Planning, Decision-Making, Problem-Solving), improved by reflecting through prompts
-####### Metacognitive Prompting for Lateral Thinking
-> Prompting the model to plan, monitor and reflect so it solves creative puzzles
-######## Method
-> Papers that propose a way to do it
-####### Reflection without External Feedback
-> Testing whether self-reflection helps when nothing outside tells the model it was wrong
-######## Evaluation
+###### Learning from Own Attempts
+> Using earlier successes and failures to do better on the next attempt
+####### Evaluation
 > Papers that measure or explain it
-###### Trustworthy
-> Whether the model's confidence can still be trusted after it improves itself
-####### Overconfidence & Calibration
-> Measuring and reducing the overconfidence that builds up as a model revises its own answers
-######## Method
-> Papers that propose a way to do it
 #### Architecture-Level
 > Updating the architecture of LLM/Agent/MAS: its weights, memory, code or activations
 ##### Agent
@@ -224,76 +270,18 @@
 > Papers that propose a way to do it
 ##### LLM
 > A single large language model, prompted or fine-tuned directly
-###### Activation
-> Reading or steering the model's internal activations
-####### Reporting & Controlling Own Activations
-> Testing whether a model can describe and change its own activation patterns
-######## Evaluation
-> Papers that measure or explain it
-####### Reflection-Frequency Steering
-> Turning reflection up or down by pushing activations along a "reflection" direction
-######## Evaluation
-> Papers that measure or explain it
-###### Token Generation
-> Changing the next word as the model writes
-####### Entropy-Triggered Token Correction
-> Pausing at uncertain tokens to correct them before they are written
-######## Method
-> Papers that propose a way to do it
 ###### Training Method
 > Ways to retrain the model with its own outputs or judgements
-####### RL with Self-Evaluation Reward
-> The model scores its own answers and is trained by RL to raise that score
-######## Method
-> Papers that propose a way to do it
 ####### Evolution-Trajectory RL for Coding
 > Training on sequences of earlier attempts and scores so the model learns to refine over many rounds
-######## Method
-> Papers that propose a way to do it
-####### Self-Play Proxy Tasks with Verifiable Rewards
-> Turning open-ended tasks into a game whose outcome can be checked, and training on the result
-######## Method
-> Papers that propose a way to do it
-####### Self-Verification Sharpening
-> Using the model as its own checker in training so good answers become more likely
-######## Method
-> Papers that propose a way to do it
-####### Pairwise Preference Optimization
-> Aligning the model by having it learn from comparing pairs of answers
-######## Method
-> Papers that propose a way to do it
-####### Self-Consistent CoT Fine-Tuning
-> Fine-tuning on the model's own reasoning when several attempts agree on the answer
 ######## Method
 > Papers that propose a way to do it
 ####### Self-Invented Model Merging
 > The model writes its own algorithms for merging models, then learns from the ones that work
 ######## Method
 > Papers that propose a way to do it
-###### Training Pipeline
-> Studying what self-improvement training does to a model
-####### Self-Improvement Reversal
-> Checking whether a model that scores higher has lost other abilities
-######## Evaluation
-> Papers that measure or explain it
-####### Generation–Verification Gap
-> Measuring how much better a model is at checking answers than at producing them
-######## Evaluation
-> Papers that measure or explain it
-##### LRM
-> Large reasoning model: an LLM trained to produce long reasoning
-###### Training Method
-> Ways to retrain a reasoning model with its own solutions
-####### Data Balancing & Overthinking Filtering
-> Collecting more solutions to hard questions and dropping needlessly long ones
-######## Method
-> Papers that propose a way to do it
 ##### MAS
 > Multi-agent system: several models or roles working together
-###### Multi-Agent Fine-Tuning for Diverse Reasoning
-> Training several copies of one model on each other's outputs so each specializes
-####### Method
-> Papers that propose a way to do it
 ###### Structured Reflection
 > Reflecting in set steps and turning the lessons into instructions
 ####### Principle & Procedure Reflection
@@ -302,12 +290,6 @@
 > Papers that propose a way to do it
 ##### SLM
 > Small language model
-###### Capability Study
-> Testing whether small models can improve themselves at all
-####### Hint-Based Self-Correction Test
-> Giving a small model its own hint about a wrong answer and letting it try again
-######## Evaluation
-> Papers that measure or explain it
 ###### Self-Generated Reflection Dataset
 > Training small models on reflections they wrote themselves
 ####### Method

@@ -19,7 +19,7 @@
   padding-bottom: clamp(4rem, 8vw, 6rem);
 }
 
-/* heading of the second map */
+/* heading above each map */
 .taxonomy-other {
   margin-bottom: 1.5rem;
 }
@@ -58,7 +58,7 @@
   --gx-tone-l: 42%;
 }
 
-/* Fallback fullscreen (no Fullscreen API, e.g. iPhone Safari): <main> is its own stacking layer
+/* Fullscreen fills the browser window with CSS: <main> is its own stacking layer
    (z-index 1, under the site nav), so lift it while the map covers the window, and hide the
    nav/footer so nothing shows through. */
 html.gx-fullscreen-lock main {
