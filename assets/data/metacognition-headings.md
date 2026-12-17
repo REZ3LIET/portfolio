@@ -20,10 +20,6 @@
 > Predicting whether the model will fail from how it rates its own effort, ability and confidence
 ####### Evaluation
 > Papers that measure or explain it
-###### Self-Verification Training with RL
-> Training one model to solve problems and check whether its own final answers are right, using reinforcement learning
-####### Method
-> Papers that propose a way to do it
 ###### Correctness Signals from Internal States
 > Reading how confidently the model picks its internal experts to tell whether an answer is right
 ####### Method
@@ -46,10 +42,6 @@
 > Finding the first wrong step in a worked solution and explaining the mistake
 ######## Evaluation
 > Papers that measure or explain it
-####### Self-Verification Training with RL
-> Training one model to reason and to judge its own reasoning, using reinforcement learning
-######## Method
-> Papers that propose a way to do it
 ####### Correctness Signals from Internal States
 > Reading how the model's hidden states change as it reasons to tell whether the result is right
 ######## Method
@@ -58,10 +50,6 @@
 > Papers that measure or explain it
 ####### Sycophantic Hallucination Detection
 > Spotting wrong maths reasoning caused by agreeing with the user
-######## Method
-> Papers that propose a way to do it
-####### Calibrated Reasoning Training
-> Training a model to reason well and to know when its reasoning can be trusted
 ######## Method
 > Papers that propose a way to do it
 ####### Reliability of Assessment Capability
@@ -98,10 +86,6 @@
 > Whether stated confidence rises and falls with accuracy, compared with people
 ####### Evaluation
 > Papers that measure or explain it
-###### Progressive Confidence Training
-> Training a model to build up its confidence as it reasons instead of settling on an answer early
-####### Method
-> Papers that propose a way to do it
 #### Knowledge
 > Knowledge-based tasks (Memory, Awareness, Assessment), and knowing what one can answer
 ##### LLM
@@ -124,13 +108,9 @@
 ####### Evaluation
 > Papers that measure or explain it
 #### Knowledge
-> Knowledge-based tasks (Memory, Awareness, Assessment), where general knowledge is prepared first
+> Knowledge-based tasks (Memory, Awareness, Assessment), where the model first judges what it knows
 ##### LLM
 > A single large language model, prompted or fine-tuned directly
-###### Anticipatory Plans as Meta-Knowledge
-> Writing an abstract plan before solving, so what is learned carries over to similar problems
-####### Method
-> Papers that propose a way to do it
 ###### Confidence-Based Answering & Routing
 > Judging whether it can answer, then answering, passing the question on or getting help
 ####### Evaluation
@@ -173,6 +153,10 @@
 > Prompting the model to plan, monitor and reflect so it solves creative puzzles
 ####### Method
 > Papers that propose a way to do it
+###### Step-by-Step Critique & Repair
+> Checking each step while solving, and fixing mistakes before they spread
+####### Method
+> Papers that propose a way to do it
 ##### LRM
 > Large reasoning model: an LLM trained to produce long reasoning
 ###### Early Exit from Overthinking
@@ -181,10 +165,6 @@
 > Papers that propose a way to do it
 ###### Fast vs Slow Thinking Selection
 > Choosing between a quick answer and full reasoning from how hard the task looks
-####### Method
-> Papers that propose a way to do it
-###### Difficulty-Based Effort Allocation
-> Setting how long to reason from how hard the model judges the problem to be
 ####### Method
 > Papers that propose a way to do it
 ##### MAS
@@ -205,6 +185,10 @@
 > Turning reflection up or down by pushing activations along a "reflection" direction
 ####### Evaluation
 > Papers that measure or explain it
+###### Metacognitive Activation Steering
+> Adding "planning", "monitoring" and "reflection" directions to the model's activations while it solves
+####### Method
+> Papers that propose a way to do it
 ### Post-Answer Revision
 > Judging a finished answer and revising it, without keeping a lesson for later tasks
 #### Reasoning
@@ -217,6 +201,18 @@
 > Papers that measure or explain it
 ###### Overconfidence & Calibration
 > Measuring and reducing the overconfidence that builds up as a model revises its own answers
+####### Evaluation
+> Papers that measure or explain it
+###### Verify-Then-Correct Loop
+> Checking a finished answer, or several, and correcting what fails the check
+####### Method
+> Papers that propose a way to do it
+###### Uncertainty-Scheduled Reflection
+> Using the model's own uncertainty to decide whether, and how often, to look back and revise
+####### Method
+> Papers that propose a way to do it
+###### Self-Assessed Short Drafts
+> Writing a short draft of the reasoning, then reviewing and tightening it in a second round
 ####### Method
 > Papers that propose a way to do it
 ##### SLM
@@ -235,10 +231,10 @@
 > Teaching the model beforehand to control how it solves a task
 #### Reasoning
 > Reasoning-based tasks (Planning, Decision-Making, Problem-Solving), where the control is learned in training
-##### LRM
-> Large reasoning model: an LLM trained to produce long reasoning
-###### Learned Early Exit
-> Training a model so it stops reasoning sooner without being told to at answer time
+##### LLM
+> A single large language model, prompted or fine-tuned directly
+###### Verify-and-Correct Training
+> Training the model step by step to check its own steps and correct what it finds wrong
 ####### Method
 > Papers that propose a way to do it
 
@@ -272,6 +268,10 @@
 > A single large language model, prompted or fine-tuned directly
 ###### Training Method
 > Ways to retrain the model with its own outputs or judgements
+####### Anticipatory Plans as Meta-Knowledge
+> Writing an abstract plan before solving, so what is learned carries over to similar problems
+######## Method
+> Papers that propose a way to do it
 ####### Evolution-Trajectory RL for Coding
 > Training on sequences of earlier attempts and scores so the model learns to refine over many rounds
 ######## Method
@@ -279,6 +279,36 @@
 ####### Self-Invented Model Merging
 > The model writes its own algorithms for merging models, then learns from the ones that work
 ######## Method
+> Papers that propose a way to do it
+####### Calibrated Reasoning Training
+> Training a model to reason well and to know when its reasoning can be trusted
+######## Method
+> Papers that propose a way to do it
+####### Progressive Confidence Training
+> Training a model to build up its confidence as it reasons instead of settling on an answer early
+######## Method
+> Papers that propose a way to do it
+####### Self-Verification Training with RL
+> Training one model to solve problems and to judge its own answers or reasoning, using reinforcement learning
+######## Method
+> Papers that propose a way to do it
+####### Verify-and-Correct Training
+> Training the model to check its own answer or steps and correct what it finds wrong
+######## Method
+> Papers that propose a way to do it
+####### Critique-and-Refine Training
+> Training the model to write a useful critique of its own reasoning, then refine it
+######## Method
+> Papers that propose a way to do it
+##### LRM
+> Large reasoning model: an LLM trained to produce long reasoning
+###### Difficulty-Based Effort Allocation
+> Setting how long to reason from how hard the model judges the problem to be
+####### Method
+> Papers that propose a way to do it
+###### Learned Early Exit
+> Training a model so it stops reasoning sooner without being told to at answer time
+####### Method
 > Papers that propose a way to do it
 ##### MAS
 > Multi-agent system: several models or roles working together
